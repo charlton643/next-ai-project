@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Next AI - Your Intelligent Assistant</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .logo::before {
+            content: "AI";
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo::after {
+            content: "";
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            width: 12px;
+            height: 12px;
+            background: #00ff88;
+            border-radius: 50%;
+            border: 2px solid white;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.7; }
+        }
+
+        .brand-text {
+            font-size: 28px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-item {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Main Content */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .hero-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero-title {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-description {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: #666;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .chat-interface {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            height: 500px;
+        }
+
+        .chat-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 15px;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            padding: 12px 18px;
+            border-radius: 20px;
+            max-width: 85%;
+            animation: fadeIn 0.3s ease;
+            line-height: 1.4;
+        }
+
+        .message.ai {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            margin-right: auto;
+        }
+
+        .message.user {
+            background: #e3f2fd;
+            color: #333;
+            margin-left: auto;
+        }
+
+        .typing-indicator {
+            display: none;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 12px 18px;
+            border-radius: 20px;
+            max-width: 85%;
+            margin-right: auto;
+            margin-bottom: 15px;
+        }
+
+        .typing-dots {
+            display: inline-block;
+        }
+
+        .typing-dots::after {
+            content: '';
+            animation: typing 1.5s infinite;
+        }
+
+        @keyframes typing {
+            0%, 20% { content: '.'; }
+            40% { content: '..'; }
+            60%, 100% { content: '...'; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .chat-input-container {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 12px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .chat-input:focus {
+            border-color: #667eea;
+        }
+
+        .send-button {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .send-button:hover {
+            transform: scale(1.1);
+        }
+
+        /* Features Section */
+        .features-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 24px;
+            color: white;
+        }
+
+        .feature-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .feature-description {
+            color: #666;
+            line-height: 1.5;
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .header {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero-title {
+                font-size: 28px;
+            }
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-container">
+                <div class="logo"></div>
+                <h1 class="brand-text">Next AI</h1>
+            </div>
+            <nav class="nav-menu">
+                <button class="cta-button" onclick="openPage()">global one</button>
+                <button class="cta-button" onclick="openPage2()">contacts</button>
+                <button class="cta-button" onclick="openPage3()">sign in</button>
+                <button class="cta-button" onclick="openPage4()">company logos</button>
+            </nav>
+        </header>
+        <!-- Main Content -->
+        <div class="main-content">
+            <section class="hero-section">
+                <h2 class="hero-title">Welcome to the Future of AI</h2>
+                <p class="hero-description">
+                    Experience the next generation of artificial intelligence with Next AI. 
+                    Our advanced AI assistant is designed to understand, learn, and adapt to 
+                    your needs, providing intelligent solutions for every challenge.
+                    you can click these other buttons below so that you can see the other ai chat
+                    bots.
+                </p>
+                <button class="cta-button" onclick="startChat()">Get Started</button>
+            </section>
+
+            <section class="chat-interface">
+                <div class="chat-header">
+                    <div class="logo" style="width: 40px; height: 40px; font-size: 14px;"></div>
+                    <h3>Chat with Next AI</h3>
+                </div>
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message ai">
+                        Hello! I'm Next AI, what's in your today🧠?
+                    </div>
+                </div>
+                <div class="typing-indicator" id="typingIndicator">
+                    <span class="typing-dots">AI is thinking</span>
+                </div>
+                <div class="chat-input-container">
+                    <input type="text" class="chat-input" id="chatInput" placeholder="Ask me anything..." onkeypress="handleKeyPress(event)">
+                    <button class="send-button" onclick="sendMessage()">
+                        <span>GO!!</span>
+                    </button>
+                </div>
+            </section>
+        </div>
+        <!-- Features Section -->
+        <section class="features-section">
+            <div class="feature-card">
+                <div class="feature-icon">🧠</div>
+                <h3 class="feature-title">Smart Learning</h3>
+                <p class="feature-description">
+                    Advanced algorithms that understand context and provide intelligent responses to any question.
+                </p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3 class="feature-title">Instant Answers</h3>
+                <p class="feature-description">
+                    Get immediate, accurate responses to questions across multiple domains and topics.
+                </p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌐</div>
+                <h3 class="feature-title">Comprehensive Knowledge</h3>
+                <p class="feature-description">
+                    Access to vast knowledge spanning science, technology, arts, and general information.
+                </p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2025 Next AI. All rights reserved. | Powered by Advanced AI Technology and created by charlton terry</p>
+        </footer>
+    </div>
+
+    <script>
+        function openPage() {
+    window.open("global.html"); // Opens example.html in a new tab
+}
+
+fetch("global.html")
+  .then(response => response.text())
+  .then(data => {
+      document.getElementById("content").innerHTML = data;
+  });
+
+function openPage3() {
+    window.open("signin.html"); // Opens example.html in a new tab
+}
+
+fetch("signin.html")
+  .then(response => response.text())
+  .then(data => {
+      document.getElementById("content").innerHTML = data;
+  });
+
+      function openPage4() {
+    window.open("central city logos.html"); // Opens example.html in a new tab
+}
+
+fetch("global.html")
+  .then(response => response.text())
+  .then(data => {
+      document.getElementById("content").innerHTML = data;
+  });
+        // Comprehensive knowledge base for intelligent responses
+        const knowledgeBase = {
+            // Greetings and basic interactions
+            greetings: {
+                patterns: ['hello', 'hi', 'hey', 'good morning', 'good afternoon', 'good evening', 'greetings'],
+                responses: [
+                    'Hello! I\'m Next AI, ready to help you with any questions you have.',
+                    'Hi there! What would you like to learn about today?',
+                    'Greetings! I\'m here to assist you with information on any topic.',
+                    'Hello! Feel free to ask me anything - I\'m here to help!',
+                    'hello! whats in your mind today'
+                ]
+            },
+
+            // Technology questions
+            technology: {
+                patterns: ['ai', 'artificial intelligence', 'machine learning', 'programming', 'computer', 'software', 'technology', 'coding', 'python', 'javascript', 'html', 'css', 'react', 'nodejs', 'create a project', 'technology'],
+                responses: {
+                    'ai': 'Artificial Intelligence (AI) is a branch of computer science that aims to create intelligent machines capable of performing tasks that typically require human intelligence, such as learning, reasoning, and problem-solving.',
+                    'machine learning': 'Machine Learning is a subset of AI that enables computers to learn and improve from experience without being explicitly programmed. It uses algorithms to analyze data, identify patterns, and make predictions.',
+                    'programming': 'Programming is the process of creating instructions for computers using programming languages. It involves writing code to solve problems, create applications, and automate tasks.',
+                    'python': 'Python is a high-level, interpreted programming language known for its simplicity and readability. It\'s widely used in web development, data science, AI, and automation.',
+                    'javascript': 'JavaScript is a versatile programming language primarily used for web development. It enables interactive web pages and is essential for front-end development.',
+                    'html': 'HTML (HyperText Markup Language) is the standard markup language for creating web pages. It describes the structure and content of web documents.',
+                    'css': 'CSS (Cascading Style Sheets) is used to style and layout web pages. It controls the visual presentation of HTML elements.',
+                    'react': 'React is a popular JavaScript library for building user interfaces, particularly web applications. It was developed by Facebook and uses a component-based architecture.',
+                    'create a project': 'which project do you want to create?',
+                    'technology': 'technology is the way of using modern ict equioments so as to change the environment and ease mmans work'
+                }
+            },
+
+            // abuses
+               abuses: {
+                patterns:['fuck you', 'stupid', 'you fool', 'you look like a pig'],
+                responses: {
+                     'fuck you': 'please forgive🙏 me if i have done any wrong, let me fix that😊.',
+                     'stupid': 'but what did i do?',
+                     'you fool': 'what do you mean.'
+                 }
+              },
+
+
+            // Science questions
+            science: {
+                patterns: ['physics', 'chemistry', 'biology', 'space', 'universe', 'earth', 'climate', 'evolution', 'dna', 'atoms', 'gravity', 'photosynthesis', 'dna in full', 'longest scientific word'],
+                responses: {
+                    'physics': 'Physics is the fundamental science that studies matter, energy, and their interactions. It encompasses mechanics, thermodynamics, electromagnetism, and quantum mechanics.',
+                    'chemistry': 'Chemistry is the science that studies the composition, structure, properties, and reactions of matter at the atomic and molecular level.',
+                    'biology': 'Biology is the study of living organisms and their interactions with each other and their environment. It includes genetics, ecology, evolution, and physiology.',
+                    'space': 'Space is the vast, seemingly infinite expanse that exists beyond Earth\'s atmosphere. It contains galaxies, stars, planets, and other celestial bodies.',
+                    'gravity': 'Gravity is a fundamental force that attracts objects with mass toward each other. It keeps planets in orbit and gives weight to objects on Earth.',
+                    'dna': 'DNA (Deoxyribonucleic Acid) is the molecule that carries genetic information in living organisms. It contains the instructions for building and maintaining life.',
+                    'photosynthesis': 'Photosynthesis is the process by which plants convert sunlight, carbon dioxide, and water into glucose and oxygen, providing energy for the plant and oxygen for the atmosphere.',
+                    'dna in full': 'deoxyribonucleic acid',
+                    'longest scientific word': 'pnuemonoultramicroscopicsilicovolcanoloniosis isnt it interesting man.'
+
+                    
+                }
+            },
+
+            // Mathematics
+            mathematics: {
+                patterns: ['math', 'mathematics', 'algebra', 'calculus', 'geometry', 'statistics', 'probability', 'equation', 'formula', 'how to calculate'],
+                responses: {
+                    'mathematics': 'Mathematics is the study of numbers, shapes, patterns, and logical reasoning. It\'s fundamental to science, engineering, and many other fields.',
+                    'algebra': 'Algebra is a branch of mathematics that uses symbols and letters to represent numbers and quantities in formulas and equations.',
+                    'calculus': 'Calculus is the mathematical study of continuous change. It includes differential calculus (rates of change) and integral calculus (accumulation of quantities).',
+                    'geometry': 'Geometry is the branch of mathematics concerned with shapes, sizes, positions, angles, and dimensions of objects.',
+                    'statistics': 'Statistics is the science of collecting, analyzing, interpreting, and presenting data to understand patterns and make informed decisions.',
+                    'how to calculate': 'if you want to calculate some different numbers you should consult some teachers who know some mathematics and practice some 10 numbers every day'
+                }
+            },
+
+            // History and culture
+            history: {
+                patterns: ['history', 'ancient', 'civilization', 'war', 'culture', 'art', 'music', 'literature', 'philosophy', 'slave trade'],
+                responses: {
+                    'history': 'History is the study of past events, particularly human activities and their impact on societies and civilizations over time.',
+                    'art': 'Art is a diverse range of human creative expression including visual arts, performing arts, and literary arts that communicate ideas, emotions, and experiences.',
+                    'music': 'Music is an art form that combines sounds, rhythms, and melodies to create emotional and aesthetic experiences. It\'s a universal language that transcends cultures.',
+                    'philosophy': 'Philosophy is the study of fundamental questions about existence, knowledge, values, reason, mind, and language through critical thinking and logical argument.',
+                    'slave trade': 'is the buying and selling of people as slaves.'
+                }
+            },
+
+            //world stories
+            world_stories: {
+                patterns: ['bill gates', 'christopher mulindwa', 'whats your name'],
+                responses: {
+                    'bill gates': 'bill gates is a man and a ceo of microsoft. he introduced windows 1 to windows 11 but he wiwll introduce windows 12,13,14,15,16,17,18 in the meer future. isnt that amazing',
+                    'christopher mulindwa': 'christopher mulindwa is the heart of pig farming in uganda known of his skills and knowlegde about pig farming. isnt it interesting',
+                    'whats your name': 'my name is next ai your ai super charged answering machine, nice to meet you🙂.'
+
+                }
+             },
+
+            // biology
+            Biology: {
+                patterns: ['health', 'medicine', 'doctor', 'disease', 'nutrition', 'exercise', 'mental health', 'wellness'],
+                responses: {
+                    'health': 'Health refers to a state of complete physical, mental, and social well-being. It involves proper nutrition, regular exercise, adequate sleep, and stress management.',
+                    'nutrition': 'Nutrition is the science of how food affects the body. A balanced diet with proper nutrients is essential for maintaining good health and preventing diseases.',
+                    'exercise': 'Regular physical exercise is crucial for maintaining physical fitness, mental health, and overall well-being. It helps prevent chronic diseases and improves quality of life.',
+                    'mental health': 'Mental health includes emotional, psychological, and social well-being. It affects how we think, feel, and act, and is just as important as physical health.'
+                }
+            },
+
+            //stories 
+            stories:{
+                patterns:['the wild robot', 'the wild dog', 'animals unite', 'river of wonders'],
+                responses:{
+
+                }
+            }
+        };
+
+        // Question analysis and response generation
+        function analyzeQuestion(question) {
+            const lowerQuestion = question.toLowerCase();
+            
+            // Check for greetings
+            for (let pattern of knowledgeBase.greetings.patterns) {
+                if (lowerQuestion.includes(pattern)) {
+                    return knowledgeBase.greetings.responses[Math.floor(Math.random() * knowledgeBase.greetings.responses.length)];
+                }
+            }
+
+            // Check each knowledge category
+            for (let category in knowledgeBase) {
+                if (category === 'greetings') continue;
+                
+                const categoryData = knowledgeBase[category];
+                for (let pattern of categoryData.patterns) {
+                    if (lowerQuestion.includes(pattern)) {
+                        if (categoryData.responses[pattern]) {
+                            return categoryData.responses[pattern];
+                        }
+                    }
+                }
+            }
+
+            // Specific question patterns
+            if (lowerQuestion.includes('what is a') || lowerQuestion.includes('what are')) {
+                return handleWhatIsAQuestion(lowerQuestion);
+            }
+
+            if (lowerQuestion.includes('fuck you')) {
+                return handleFuckYOuQuestion(lowerQuestion);
+            }
+
+            if (lowerQuestion.includes('what is')) {
+                return handleWhatIsQuestion(lowerQuestion);
+            }
+
+            if (lowerQuestion.includes('deal')) {
+               return handleDealQuestion(lowerQuestion);
+            }
+
+            if (lowerQuestion.includes('who is')) {
+                return handleWhoIsQuestion(lowerQuestion);
+            }
+
+            if (lowerQuestion.includes('i mean you are foolish')) {
+               return handleIMeanYouAreFoolishQuestion(lowerQuestion);
+            }
+
+            if (lowerQuestion.includes('i want to')) {
+                return handleIWantToQuestion(lowerQuestion);
+            }
+
+            if (lowerQuestion.includes('yes')) {
+               return handleYesQuestion(lowerQuestion);
+            }
+            
+            if (lowerQuestion.includes('how') && (lowerQuestion.includes('work') || lowerQuestion.includes('do'))) {
+                return handleHowQuestion(lowerQuestion);
+            }
+            
+            if (lowerQuestion.includes('why')) {
+                return handleWhyQuestion(lowerQuestion);
+            }
+
+            if (lowerQuestion.includes('please help me with')) {
+                return handlePleaseHelpMeWithQuestion(lowerQuestion);
+            }
+
+            if (lowerquestion.includes('help me define')) {
+                return handleHelpMeDefineQuestion(lowerQuestion);
+            }
+
+            if (lowerquestion.includes('play for me the song called')) {
+                return handlePlayForMeTheSongCalledQuestion(lowerQuestion);
+            }
+
+            if (lowerquestion.includes('if i say')) {
+                return handleIfISayquestion(lowerquestion);
+            }
+
+            if (lowerquestion.includes('i want to ask you somehting')) {
+                return handleIWantToAskYouSomething(lowerquestion);
+             }
+
+            if (lowerQuestion.includes('when')) {
+                return handleWhenQuestion(lowerQuestion);
+            }
+            
+            if (lowerQuestion.includes('where')) {
+                return handleWhereQuestion(lowerQuestion);
+            }
+
+            if (lowerQuestion.includes('fuck you')) {
+               return handleFuckYouQuestion(lowerQuestion);
+            }
+
+            if (lowerQuestion.includes('i want')) {
+                return handleIWantQuestion(lowerQuestion);
+            }
+
+            // Math calculations
+            if (isCalculation(lowerQuestion)) {
+                return handleCalculation(lowerQuestion);
+            }
+
+            // Default intelligent response
+            return generateContextualResponse(lowerQuestion);
+        }
+
+        function handleWhatIsQuestion(question) {
+            const responses = [
+                "That's a great question! Based on what you're asking about, let me provide you with a comprehensive explanation...",
+                "I'd be happy to explain that concept to you. Here's what you need to know...",
+                "Excellent question! Let me break that down for you in a clear and understandable way...",
+                "That's an important topic to understand. Here's a detailed explanation...",
+                "research again the specific word and i wiil respond it."
+            ];
+            return responses[Math.floor(Math.random() * responses.length)];
+        }
+
+        function handleHowQuestion(question) {
+            if (question.includes('computer')) {
+                return "Computers work by processing information through electronic circuits. They use binary code (0s and 1s) to represent data and execute instructions through their CPU, memory, and storage components.";
+            }
+            if (question.includes('internet')) {
+                return "The internet works through a global network of interconnected computers that communicate using standardized protocols like TCP/IP. Data is transmitted through various mediums including fiber optic cables, wireless signals, and satellites.";
+            }
+            return "That's a process-oriented question! The mechanism typically involves several key steps and components working together systematically. Would you like me to elaborate on any specific aspect?";
+        }
+
+        function handlePleaseHelpMeWith(question) {
+           const responses =[
+           "let me help you with that question. this one is the answer...",
+           "let me guide you to this...",
+           "what should i help you with..."
+           ];
+           return responses[Math.floor(Math.random() * responses.length)];
+           }
+
+        function handleWhyQuestion(question) {
+            const responses = [
+                "That's a thought-provoking question about causation and reasoning. The underlying factors typically involve...",
+                "Great question about the 'why' behind this phenomenon. The main reasons include...",
+                "Understanding the 'why' is crucial for deeper comprehension. The primary causes and motivations are...",
+                "That's an excellent analytical question. The reasoning behind this involves multiple factors..."
+            ];
+            return responses[Math.floor(Math.random() * responses.length)];
+        }
+
+        function handlePleaseHelpMeWithQuestion(question) {
+            return "okay, i will help you with that my friend and what should i help you with.";
+        }
+
+        function handleFuckYouQuestion(question) {
+            return "forgive me if i have done any wrong to you please tell me my mistake.";
+        }
+
+        function handleYesQuestion(question) {
+           return "oh, okay😮 please let us be friends actually😁. Deal?";
+        }
+
+        function handleDealQuestion(question) {
+           return "thats great, lets continue from where we have stopped.";
+        }
+
+        function handleIWantToAskYouAnythingQuestion(question) {
+            return "which question do you want to ask me and i will answer it"
+            }
+
+        function handleIMeanYouAreFoolishQuestion(question) {
+           return "So 🤨 what you are trying to mean is that i am not giving you enough answers or what else?"
+           }
+            
+        function handleWhenQuestion(question) {
+            return "That's a temporal question about timing and chronology. The timeframe and historical context are important factors to consider when discussing this topic.";
+        }
+
+        function handleIWantQuestion(question) {
+            return "what o want pelase"
+        }
+
+        function handleWhereQuestion(question) {
+            return "That's a location-based question. The geographical, spatial, or contextual location depends on the specific aspect you're interested in learning about.";
+        }
+
+        function isCalculation(question) {
+            return /[\d+\-*/=]/.test(question) || question.includes('calculate') || question.includes('solve');
+        }
+
+        function handleCalculation(question) {
+            try {
+                // Simple math evaluation (basic security - only allow numbers and basic operators)
+                const mathExpression = question.match(/[\d+\-*/().\s]+/);
+                if (mathExpression) {
+                    const cleanExpression = mathExpression[0].replace(/[^0-9+\-*/().\s]/g, '');
+                    if (cleanExpression) {
+                        const result = Function('"use strict"; return (' + cleanExpression + ')')();
+                        return `The calculation result is: ${result}`;
+                    }
+                }
+            } catch (e) {
+                return "I can help with basic mathematical calculations. Please provide a clear mathematical expression like '2 + 2' or 'calculate 15 * 7'.";
+            }
+            return "I can help you with mathematical calculations! Please provide the specific numbers and operations you'd like me to compute.";
+        }
+
+        function generateContextualResponse(question) {
+            const contextualResponses = [
+                `That's an interesting question about "${question}". Based on current knowledge and research, there are several important aspects to consider. This topic involves multiple dimensions that are worth exploring further.`,
+                
+                `I understand you're asking about "${question}". This is a complex topic that intersects with various fields of study. Let me provide you with a comprehensive perspective on this subject.`,
+                
+                `Great question! The topic you're inquiring about relates to several key concepts and principles. Understanding this requires looking at both the theoretical foundations and practical applications.`,
+                
+                `That's a thoughtful inquiry. The subject you're asking about has evolved significantly over time and continues to be an area of active research and development. There are multiple viewpoints and approaches to consider.`,
+                
+                `Excellent question! This topic touches on fundamental principles that are important to understand. The answer involves considering various factors, evidence, and expert perspectives in the field.`,
+                
+                `I appreciate your curiosity about this subject. It's a multifaceted topic that requires examining different angles and considering both current understanding and ongoing developments in the field.`,
+                
+                `That's a valuable question to explore. The topic involves several interconnected concepts and has practical implications across different domains. Let me help you understand the key aspects.`,
+                
+                `Interesting question! This subject has been studied extensively and there's substantial knowledge available. The answer involves understanding both the fundamental principles and their real-world applications.`,
+                 
+                `Hello, how are you sir please ask me any question and i will answer.`
+            ];
+            
+            return contextualResponses[Math.floor(Math.random() * contextualResponses.length)];
+        }
+        
+         function speak(text) {
+      const utterance = new SpeechSynthesisUtterance(text);
+      speechSynthesis.speak(utterance);
+    }
+
+    function startVoice() {
+      const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+      recognition.lang = 'en-US';
+      recognition.start();
+      recognition.onresult = (event) => {
+        input.value = event.results[0][0].transcript;
+        sendMessage();
+      };
+    }
+
+        function startChat() {
+            document.getElementById('chatInput').focus();
+            addMessage('ai', 'Perfect! I\'m ready to answer any questions you have. Try asking me about science, technology, math, history, or anything else you\'re curious about!');
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (message) {
+                addMessage('user', message);
+                input.value = '';
+                
+                // Show typing indicator
+                showTypingIndicator();
+                
+                // Generate intelligent response
+                setTimeout(() => {
+                    hideTypingIndicator();
+                    const response = analyzeQuestion(message);
+                    addMessage('ai', response);
+                }, 1500 + Math.random() * 1000); // Variable delay for realism
+            }
+        }
+
+        function addMessage(sender, text) {
+            const messagesContainer = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            messageDiv.textContent = text;
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function showTypingIndicator() {
+            document.getElementById('typingIndicator').style.display = 'block';
+            const messagesContainer = document.getElementById('chatMessages');
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function hideTypingIndicator() {
+            document.getElementById('typingIndicator').style.display = 'none';
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        // Add some interactive animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.feature-card');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.2}s`;
+                card.style.animation = 'fadeIn 0.6s ease forwards';
+            });
+        });
+
+         function speak(text) {
+      const utterance = new SpeechSynthesisUtterance(text);
+      speechSynthesis.speak(utterance);
+    }
+
+    function startVoice() {
+      const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+      recognition.lang = 'en-US';
+      recognition.start();
+      recognition.onresult = (event) => {
+        input.value = event.results[0][0].transcript;
+        sendMessage();
+      };
+    }
+
+       
+     
+    </script>
+</body>
+</html>
